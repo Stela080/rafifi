@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Rafifi · Η ψηφιακή σου βιβλιοθήκη</title>
+  <meta name="description" content="Rafifi: τα βιβλία στο ράφι σου, τι διάβασες, τι θέλεις να πάρεις, σε ποιον δάνεισες, και ποιος φίλος σου ταιριάζει αναγνωστικά." />
+  <meta name="theme-color" content="#24453a" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">📚</span>
+      <div>
+        <h1>Rafifi</h1>
+        <p class="tagline">η βιβλιοθήκη σου, πάντα μαζί σου</p>
+      </div>
+    </div>
+    <button class="icon-btn" id="settingsBtn" aria-label="Ρυθμίσεις">⚙️</button>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="Ενότητες">
+    <button data-tab="shelf" class="active"><span>📚</span>Ράφι</button>
+    <button data-tab="read"><span>✅</span>Διάβασα</button>
+    <button data-tab="wish"><span>🛒</span>Θέλω</button>
+    <button data-tab="loans"><span>🤝</span>Δανεικά</button>
+    <button data-tab="discover"><span>⭐</span>Must-reads</button>
+    <button data-tab="buddy"><span>👯</span>Buddy</button>
+  </nav>
+
+  <main id="main">
+    <div id="reminders"></div>
+    <section id="view"></section>
+  </main>
+
+  <button class="fab" id="addBtn" aria-label="Πρόσθεσε βιβλίο">＋</button>
+
+  <!-- Γενικό modal -->
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h2 id="modalTitle"></h2>
+        <button class="icon-btn" data-close aria-label="Κλείσιμο">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
